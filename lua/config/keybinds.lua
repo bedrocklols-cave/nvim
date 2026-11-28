@@ -4,6 +4,9 @@ vim.g.mapleader = " "
 -- explorer
 vim.keymap.set("n", "<leader>cd", vim.cmd.Ex)
 
+-- menu
+vim.keymap.set("n", "<leader>m", "<cmd>popup PopUp<CR>")
+
 -- fuzzy finder keybinds
 vim.keymap.set("n", "<leader>ff", "<cmd>FzfLua files<CR>")
 vim.keymap.set("n", "<leader>fg", "<cmd>FzfLua live_grep<CR>")
@@ -17,8 +20,7 @@ vim.keymap.set("n", "<leader>bp", "<cmd>bp<CR>")
 
 -- plenary keybinds
 vim.keymap.set("n", "<leader>L", "<cmd>Lazy<CR>")
-vim.keymap.set("n", "<leader>m", "<cmd>Mason<CR>")
-vim.keymap.set("n", "<leader>M", "<cmd>MasonUpdate<CR>")
+vim.keymap.set("n", "<leader>M", "<cmd>Mason<CR>")
 vim.keymap.set("n", "<leader>lg", "<cmd>LazyGit<cr>")
 vim.keymap.set("n", "<leader>t", "<cmd>term<cr>i")
 -- vim.keymap.set("n", "<C-n>", "<cmd>CccPick<cr>")
