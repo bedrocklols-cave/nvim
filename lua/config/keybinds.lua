@@ -2,7 +2,7 @@
 vim.g.mapleader = " "
 
 -- explorer
-vim.keymap.set("n", "<leader>cd", vim.cmd.Ex)
+vim.keymap.set("n", "<leader>cd", "<cmd>Lexplore<CR>")
 
 -- menu
 vim.keymap.set("n", "<leader>m", "<cmd>popup PopUp<CR>")
@@ -23,17 +23,13 @@ vim.keymap.set("n", "<leader>L", "<cmd>Lazy<CR>")
 vim.keymap.set("n", "<leader>M", "<cmd>Mason<CR>")
 vim.keymap.set("n", "<leader>lg", "<cmd>LazyGit<cr>")
 vim.keymap.set("n", "<leader>t", "<cmd>term<cr>i")
--- vim.keymap.set("n", "<C-n>", "<cmd>CccPick<cr>")
-
--- autosession restore keybind
-vim.keymap.set("n", "<leader>rs", "<cmd>AutoSession restore<CR>")
+vim.keymap.set("n", "<leader>n", "<cmd>CccPick<cr>")
 
 -- saving & quitting
 vim.keymap.set("n", "<C-s>", "<cmd>w<cr>")
 vim.keymap.set("n", "<A-q>", "<cmd>q<cr>")
-vim.keymap.set("n", "<leader>Q", "<cmd>wq<cr>")
 vim.keymap.set("n", "<leader>q", "<cmd>qa<cr>")
-vim.keymap.set("n", "<leader><C-q>", "<cmd>qa!<cr>")
+vim.keymap.set("n", "<leader>Q", "<cmd>qa!<cr>")
 
 -- split controls
 vim.keymap.set("n", "<leader><leader>", "<C-w>w")
