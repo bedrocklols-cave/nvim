@@ -17,6 +17,7 @@ vim.keymap.set("n", "<leader>fh", "<cmd>FzfLua help_tags<CR>")
 vim.keymap.set("n", "<leader>bd", "<cmd>bd<CR>")
 vim.keymap.set("n", "<leader>bn", "<cmd>bn<CR>")
 vim.keymap.set("n", "<leader>bp", "<cmd>bp<CR>")
+vim.keymap.set("n", "<leader>bl", "<cmd>BufferLinePick<CR>")
 
 -- plenary keybinds
 vim.keymap.set("n", "<leader>L", "<cmd>Lazy<CR>")
