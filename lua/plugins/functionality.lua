@@ -9,10 +9,9 @@ return {
         ---@module "auto-session"
         ---@type AutoSession.Config
         opts = {
-            -- suppressed_dirs = { "~/", "~/Projects", "~/Downloads", "/" },
+            suppressed_dirs = { "~/", "~/Projects", "~/Downloads", "/" },
             -- log_level = 'debug',
         },
-
     },
     {
         'm4xshen/autoclose.nvim',
@@ -22,6 +21,7 @@ return {
                     disable_when_touch = true,
                     pair_spaces = true,
                     disable_command_mode = true,
+                    disabled_filetypes = { "text", "markdown" }
                 },
             })
         end
@@ -46,8 +46,15 @@ return {
     {
         "uga-rosa/ccc.nvim",
         config = function()
-            require('ccc').setup({
+            vim.opt.termguicolors = true
+
+            local ccc = require("ccc")
+            ccc.setup({
                 lazy = false,
+                highlighter = {
+                    auto_enable = true,
+                    lsp = true,
+                },
                 cmd = {
                     "CccPick",
                 },

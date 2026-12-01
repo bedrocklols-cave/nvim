@@ -25,13 +25,22 @@ return {
         'akinsho/bufferline.nvim', version = "*", dependencies = 'nvim-tree/nvim-web-devicons',
         config = function()
             vim.opt.termguicolors = true
-            require("bufferline").setup{}
+            require("bufferline").setup{
+                options = {
+                    mode = "buffers",
+                    themable = true,
+                    numbers = 'ordinal',
+                    diagnostics = "nvim_lsp",
+                }
+            }
         end
     },
     {
         'brenoprata10/nvim-highlight-colors',
         config = function()
-            require('nvim-highlight-colors').setup({})
+            require('nvim-highlight-colors').setup({
+                enable_tailwind = true
+            })
         end
     },
 }

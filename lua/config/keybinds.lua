@@ -7,24 +7,22 @@ vim.keymap.set("n", "<leader>cd", "<cmd>Lexplore<CR>")
 -- menu
 vim.keymap.set("n", "<leader>m", "<cmd>popup PopUp<CR>")
 
--- fuzzy finder keybinds
+-- file handler keybinds
 vim.keymap.set("n", "<leader>ff", "<cmd>FzfLua files<CR>")
 vim.keymap.set("n", "<leader>fg", "<cmd>FzfLua live_grep<CR>")
 vim.keymap.set("n", "<leader>fb", "<cmd>FzfLua buffers<CR>")
 vim.keymap.set("n", "<leader>fh", "<cmd>FzfLua help_tags<CR>")
-
--- buffer keybinds
-vim.keymap.set("n", "<leader>bd", "<cmd>bd<CR>")
-vim.keymap.set("n", "<leader>bn", "<cmd>bn<CR>")
-vim.keymap.set("n", "<leader>bp", "<cmd>bp<CR>")
-vim.keymap.set("n", "<leader>bl", "<cmd>BufferLinePick<CR>")
+vim.keymap.set("n", "<leader>hi", function()require("harpoon.mark").add_file()end)
+vim.keymap.set("n", "<leader>hv", function()require("harpoon.ui").toggle_quick_menu()end)
+vim.keymap.set("n", "<leader>hn", function()require("harpoon.ui").nav_next()end)
+vim.keymap.set("n", "<leader>hp", function()require("harpoon.ui").nav_prev()end)
 
 -- plenary keybinds
-vim.keymap.set("n", "<leader>L", "<cmd>Lazy<CR>")
-vim.keymap.set("n", "<leader>M", "<cmd>Mason<CR>")
-vim.keymap.set("n", "<leader>lg", "<cmd>LazyGit<cr>")
-vim.keymap.set("n", "<leader>t", "<cmd>term<cr>i")
-vim.keymap.set("n", "<leader>n", "<cmd>CccPick<cr>")
+vim.keymap.set("n", "<leader>L", "<cmd>Lazy<CR>") -- opens Lazy menu
+vim.keymap.set("n", "<leader>M", "<cmd>Mason<CR>") -- opens Mason menu
+vim.keymap.set("n", "<leader>lg", "<cmd>LazyGit<cr>") -- opens LazyGit
+vim.keymap.set("n", "<leader>T", "<cmd>term<cr>i") -- opens terminal
+vim.keymap.set("n", "<leader>C", "<cmd>CccPick<cr>") -- opens color picker menu
 
 -- saving & quitting
 vim.keymap.set("n", "<C-s>", "<cmd>w<cr>")
@@ -32,31 +30,37 @@ vim.keymap.set("n", "<A-q>", "<cmd>q<cr>")
 vim.keymap.set("n", "<leader>q", "<cmd>qa<cr>")
 vim.keymap.set("n", "<leader>Q", "<cmd>qa!<cr>")
 
--- split controls
-vim.keymap.set("n", "<leader><leader>", "<C-w>w")
-vim.keymap.set("n", "<leader>vs", "<cmd>vsp<CR>")
-vim.keymap.set("n", "<leader>hs", "<cmd>sp<CR>")
-vim.keymap.set("n", "<C-k>", "<C-w>+")
-vim.keymap.set("n", "<C-j>", "<C-w>-")
-vim.keymap.set("n", "<C-l>", "<C-w>>")
-vim.keymap.set("n", "<C-h>", "<C-w><")
+-- buffer controls
+vim.keymap.set("n", "<leader>bd", "<cmd>bd<CR>") -- close buffer
+vim.keymap.set("n", "<leader>bn", "<cmd>bn<CR>") -- next buffer
+vim.keymap.set("n", "<leader>bp", "<cmd>bp<CR>") -- prev buffer
+vim.keymap.set("n", "<leader>bl", "<cmd>BufferLinePick<CR>") -- picks a buffer
+vim.keymap.set("n", "<leader>bo", "<cmd>BufferLineCloseOthers<CR>") -- close others
+
+-- window controls
+vim.keymap.set("n", "<leader><leader>", "<C-w>w") -- cycle windows
+vim.keymap.set("n", "<leader>vs", "<cmd>vsp<CR>") -- vertical split
+vim.keymap.set("n", "<leader>hs", "<cmd>sp<CR>") -- horizontal split
+vim.keymap.set("n", "<C-Up>", "<C-w>-") -- resize window up
+vim.keymap.set("n", "<C-Down>", "<C-w>+") -- resize window down
+vim.keymap.set("n", "<C-Right>", "<C-w>>") -- resize window right
+vim.keymap.set("n", "<C-Left>", "<C-w><") -- resize window left
+vim.keymap.set("n", "<leader>wk", "<C-w>K") -- move window up
+vim.keymap.set("n", "<leader>wj", "<C-w>J") -- move window down
+vim.keymap.set("n", "<leader>wl", "<C-w>L") -- move window right
+vim.keymap.set("n", "<leader>wh", "<C-w>H") -- move window left
+
+-- tab controls
+vim.keymap.set("n", "<leader>te", "<cmd>tabe<CR>") -- new tab
+vim.keymap.set("n", "<leader>tn", "gt") -- next tab
+vim.keymap.set("n", "<leader>tp", "gT") -- previous tab
 
 -- miscellaneous
-vim.keymap.set("n", "<A-0>", "$")
+vim.keymap.set("n", "<A-0>", "$") -- go to end of line
+vim.keymap.set("n", "<leader>hl", function()require("nvim-highlight-colors").toggle()end) -- toggle highlights
+vim.keymap.set("n", "<leader>cv", "<cmd>CccConvert<CR>") -- convert color format
 
--- vim.keymap.set("n", "<leader>ha", function()
---     require("harpoon.mark").add_file()
--- end
--- )
--- vim.keymap.set("n", "<leader>hv", function()
---     require("harpoon.ui").toggle_quick_menu()
--- end
--- )
--- vim.keymap.set("n", "<leader>hn", function()
---     require("harpoon.ui").nav_next()
--- end
--- )
--- vim.keymap.set("n", "<leader>hp", function()
---     require("harpoon.ui").nav_prev()
--- end
--- )
+-- copy to clipboard
+vim.keymap.set("n", "<leader>y", '"+y') -- copy to system clipboard operator
+vim.keymap.set("n", "<leader>yy", '"+yy') -- copy current line to system clipboard
+vim.keymap.set("v", "<leader>y", '"+y') -- copy selection to system clipboard

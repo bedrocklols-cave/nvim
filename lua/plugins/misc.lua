@@ -2,9 +2,6 @@
 
 return {
     {
-        'ojroques/vim-oscyank',
-    },
-    {
         "kdheepak/lazygit.nvim",
         lazy = true,
         cmd = {
@@ -18,7 +15,4 @@ return {
             "nvim-lua/plenary.nvim",
         },
     },
-    --    {
-    -- 'tpope/vim-fugitive',
-    --    },
 }
