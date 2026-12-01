@@ -6,11 +6,10 @@ It's designed for coding JS, CSS, HTML, Python, and Lua files. You can add more 
 
 ## Features
 
-- Relatively small list of custom keymaps
 - An LSP for autocompletion and diagnostics
 - Automatic session restore
 - Auto closing brackets, quotes, HTML tags, etc.
-- Fuzzy finder to access several buffers, find files, and more.
+- Fuzzy finder and Harpoon to access several buffers, find files, and more.
 - LazyGit to manage repository inside Neovim
 
 ## Installation
