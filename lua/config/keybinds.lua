@@ -60,7 +60,16 @@ vim.keymap.set("n", "<A-0>", "$") -- go to end of line
 vim.keymap.set("n", "<leader>hl", function()require("nvim-highlight-colors").toggle()end) -- toggle highlights
 vim.keymap.set("n", "<leader>cv", "<cmd>CccConvert<CR>") -- convert color format
 
--- copy to clipboard
+-- copy to clipboard ("+ register)
 vim.keymap.set("n", "<leader>y", '"+y') -- copy to system clipboard operator
 vim.keymap.set("n", "<leader>yy", '"+yy') -- copy current line to system clipboard
 vim.keymap.set("v", "<leader>y", '"+y') -- copy selection to system clipboard
+
+-- copy to clipboard ("* register)
+vim.keymap.set("n", "<leader>Y", '"*y')
+vim.keymap.set("n", "<leader>YY", '"*y')
+vim.keymap.set("v", "<leader>Y", '"*y')
+
+-- paste to clipboard ("+ & "* registers)
+vim.keymap.set("n", "<leader>p", '"+p')
+vim.keymap.set("n", "<leader>P", '"*p')
