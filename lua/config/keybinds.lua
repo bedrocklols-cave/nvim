@@ -73,3 +73,8 @@ vim.keymap.set("v", "<leader>Y", '"*y')
 -- paste to clipboard ("+ & "* registers)
 vim.keymap.set("n", "<leader>p", '"+p')
 vim.keymap.set("n", "<leader>P", '"*p')
+
+-- theme select
+vim.keymap.set("n", "<leader>1", function()vim.cmd.colorscheme "tokyonight"end)
+vim.keymap.set("n", "<leader>2", function()vim.cmd.colorscheme "catppuccin"end)
+vim.keymap.set("n", "<leader>3", function()vim.cmd.colorscheme "retrobox"end)

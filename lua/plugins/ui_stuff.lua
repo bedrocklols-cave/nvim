@@ -17,14 +17,11 @@ return {
         dependencies = {
             "nvim-tree/nvim-web-devicons",
         },
-        opts = {
-            theme = "tokyonight",
-        }
+        opts = {}
     },
     {
         'akinsho/bufferline.nvim', version = "*", dependencies = 'nvim-tree/nvim-web-devicons',
         config = function()
-            vim.opt.termguicolors = true
             require("bufferline").setup{
                 options = {
                     mode = "buffers",
