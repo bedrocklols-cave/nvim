@@ -67,7 +67,7 @@ vim.keymap.set("v", "<leader>y", '"+y') -- copy selection to system clipboard
 
 -- copy to clipboard ("* register)
 vim.keymap.set("n", "<leader>Y", '"*y')
-vim.keymap.set("n", "<leader>YY", '"*y')
+vim.keymap.set("n", "<leader>YY", '"*yy')
 vim.keymap.set("v", "<leader>Y", '"*y')
 
 -- paste to clipboard ("+ & "* registers)
