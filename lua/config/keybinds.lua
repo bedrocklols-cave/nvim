@@ -35,7 +35,7 @@ vim.keymap.set("n", "<leader>bd", "<cmd>bd<CR>") -- close buffer
 vim.keymap.set("n", "<leader>bn", "<cmd>bn<CR>") -- next buffer
 vim.keymap.set("n", "<leader>bp", "<cmd>bp<CR>") -- prev buffer
 vim.keymap.set("n", "<leader>bl", "<cmd>BufferLinePick<CR>") -- picks a buffer
-vim.keymap.set("n", "<leader>bo", "<cmd>BufferLineCloseOthers<CR>") -- close others
+vim.keymap.set("n", "<leader>bo", "<cmd>BufferLineCloseOthers<CR>") -- close other buffers
 
 -- window controls
 vim.keymap.set("n", "<leader><leader>", "<C-w>w") -- cycle windows
@@ -51,14 +51,16 @@ vim.keymap.set("n", "<leader>wl", "<C-w>L") -- move window right
 vim.keymap.set("n", "<leader>wh", "<C-w>H") -- move window left
 
 -- tab controls
-vim.keymap.set("n", "<leader>te", "<cmd>tabe<CR>") -- new tab
+vim.keymap.set("n", "<leader>te", "<cmd>tabnew<CR>") -- new tab
 vim.keymap.set("n", "<leader>tn", "gt") -- next tab
 vim.keymap.set("n", "<leader>tp", "gT") -- previous tab
+vim.keymap.set("n", "<leader>to", "<cmd>tabo<CR>") -- close other tabs
 
 -- miscellaneous
 vim.keymap.set("n", "<A-0>", "$") -- go to end of line
 vim.keymap.set("n", "<leader>hl", function()require("nvim-highlight-colors").toggle()end) -- toggle highlights
 vim.keymap.set("n", "<leader>cv", "<cmd>CccConvert<CR>") -- convert color format
+vim.keymap.set("n", "<leader>vsd", "<cmd>Gvdiffsplit<CR>") -- vertical git diff split
 
 -- copy to clipboard ("+ register)
 vim.keymap.set("n", "<leader>y", '"+y') -- copy to system clipboard operator

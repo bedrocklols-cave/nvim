@@ -18,4 +18,7 @@ return {
     {
         'j-hui/fidget.nvim'
     },
+    {
+        'tpope/vim-fugitive'
+    },
 }
