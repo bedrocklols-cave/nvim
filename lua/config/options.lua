@@ -24,5 +24,12 @@ vim.g.netrw_altv = 1
 vim.g.netrw_winsize = 22
 vim.g.netrw_keepdir = 0
 
+-- lsp
+vim.diagnostic.config({
+    virtual_text = true,
+    signs = true,
+    underline = true,
+})
+
 -- session
 vim.o.sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions"

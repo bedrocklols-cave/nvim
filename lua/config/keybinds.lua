@@ -61,6 +61,13 @@ vim.keymap.set("n", "<A-0>", "$") -- go to end of line
 vim.keymap.set("n", "<leader>hl", function()require("nvim-highlight-colors").toggle()end) -- toggle highlights
 vim.keymap.set("n", "<leader>cv", "<cmd>CccConvert<CR>") -- convert color format
 vim.keymap.set("n", "<leader>vsd", "<cmd>Gvdiffsplit<CR>") -- vertical git diff split
+vim.keymap.set("n", "<leader>dt", function()
+    if vim.diagnostic.is_enabled() then
+        vim.diagnostic.enable(false)
+    else
+        vim.diagnostic.enable(true)
+    end
+end)
 
 -- copy to clipboard ("+ register)
 vim.keymap.set("n", "<leader>y", '"+y') -- copy to system clipboard operator
